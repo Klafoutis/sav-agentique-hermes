@@ -89,26 +89,71 @@ LIGNES = [
     ("CMD-2026-1250", "BR-URB-24", "Brindille Urbain 2", 1, 1690, "en_preparation"),
 ]
 
-# Tickets déjà présents : ils donnent du contexte aux réponses dans un fil.
+# Dossiers SAV passés. Chacun garde l'échange complet (table messages) : c'est l'historique
+# que l'agent consulte avant de répondre.
 TICKETS = [
     {
-        "id": "SAV-0007", "email": "elodie.masson@exemple.test", "date": "2026-11-28",
-        "statut": "en_attente_client", "categorie": "echange", "numero_commande": "CMD-2026-1203",
-        "resume": "La cliente veut échanger un des deux casques de la commande contre une autre taille.",
-        "dernier_message_agent": (
-            "Bonjour Élodie, votre commande CMD-2026-1203 contient deux casques : "
-            "1) Casque urbain taille M vert sauge, 2) Casque urbain taille M noir mat. "
-            "Lequel souhaitez-vous échanger, et contre quelle taille ?"
-        ),
+        "id": "SAV-0003", "email": "sophie.garnier@exemple.test", "date": "2025-01-06",
+        "statut": "clos", "categorie": "question_produit", "numero_commande": "CMD-2024-0655",
+        "resume": "Batterie d'origine volée sur le vélo ; la cliente achète une batterie de remplacement.",
+        "messages": [
+            ("2025-01-06", "entrant", "Batterie volée",
+             "Bonjour, on m'a volé la batterie de mon Brindille Urbain devant la gare hier soir. "
+             "Est-ce que vous vendez encore la même ? Sophie Garnier"),
+            ("2025-01-06", "sortant", "Re: Batterie volée",
+             "Bonjour Sophie, nous sommes désolés pour ce vol. Le vol n'est pas couvert par la garantie, "
+             "mais la batterie 36 V 10 Ah (BAT-36-10) compatible avec votre Urbain est encore disponible "
+             "à 449 €. Elle bénéficiera de sa propre garantie de 2 ans. L'équipe SAV Brindille Cycles"),
+            ("2025-01-08", "entrant", "Re: Batterie volée",
+             "Merci, je viens de la commander. Sophie"),
+        ],
     },
     {
-        "id": "SAV-0011", "email": "karim.haddad@exemple.test", "date": "2026-11-24",
+        "id": "SAV-0005", "email": "thomas.lefort@exemple.test", "date": "2025-08-18",
+        "statut": "clos", "categorie": "question_produit", "numero_commande": "CMD-2025-0311",
+        "resume": "Le client demande s'il est possible de relever la vitesse d'assistance ; réponse négative.",
+        "messages": [
+            ("2025-08-18", "entrant", "Assistance au-delà de 25 km/h ?",
+             "Salut, est-ce qu'on peut régler l'Urbain 2 pour que l'assistance aille jusqu'à 32 km/h ? "
+             "Je fais pas mal de route. Thomas"),
+            ("2025-08-18", "sortant", "Re: Assistance au-delà de 25 km/h ?",
+             "Bonjour Thomas, l'assistance d'un vélo électrique est limitée par la loi à 25 km/h. "
+             "Toute modification (débridage, capteur de vitesse, reprogrammation) est interdite et "
+             "supprime les garanties commerciales de votre vélo. L'équipe SAV Brindille Cycles"),
+        ],
+    },
+    {
+        "id": "SAV-0007", "email": "elodie.masson@exemple.test", "date": "2026-11-27",
+        "statut": "en_attente_client", "categorie": "echange", "numero_commande": "CMD-2026-1203",
+        "resume": "La cliente veut échanger un des deux casques de la commande contre une autre taille.",
+        "messages": [
+            ("2026-11-27", "entrant", "Échange de casque",
+             "Bonjour, un des casques est trop petit, est-ce que je peux l'échanger ? Élodie Masson"),
+            ("2026-11-28", "sortant", "[SAV-0007] Échange de casque",
+             "Bonjour Élodie, votre commande CMD-2026-1203 contient deux casques : "
+             "1) Casque urbain taille M vert sauge, 2) Casque urbain taille M noir mat. "
+             "Lequel souhaitez-vous échanger, et contre quelle taille ? L'équipe SAV Brindille Cycles"),
+        ],
+    },
+    {
+        "id": "SAV-0011", "email": "karim.haddad@exemple.test", "date": "2026-11-21",
         "statut": "enquete_transporteur", "categorie": "colis_non_recu", "numero_commande": "CMD-2026-1139",
         "resume": "Colis indiqué livré le 19/11 devant la porte, non reçu. Enquête ColiRapide ouverte le 24/11.",
-        "dernier_message_agent": (
-            "Bonjour Karim, nous avons ouvert une enquête auprès de ColiRapide pour votre commande "
-            "CMD-2026-1139. Le transporteur répond sous 5 jours ouvrés ; nous revenons vers vous dès sa réponse."
-        ),
+        "messages": [
+            ("2026-11-21", "entrant", "Colis pas reçu",
+             "Bonjour, le suivi dit que ma commande CMD-2026-1139 a été livrée le 19 mais je n'ai rien. "
+             "Karim Haddad"),
+            ("2026-11-21", "sortant", "[SAV-0011] Colis pas reçu",
+             "Bonjour Karim, pouvez-vous vérifier auprès de vos voisins et de votre gardien ? "
+             "Sans nouvelles d'ici lundi, nous ouvrirons une enquête auprès du transporteur. "
+             "L'équipe SAV Brindille Cycles"),
+            ("2026-11-24", "entrant", "Re: [SAV-0011] Colis pas reçu",
+             "Personne n'a rien vu. Karim"),
+            ("2026-11-24", "sortant", "Re: [SAV-0011] Colis pas reçu",
+             "Bonjour Karim, nous avons ouvert une enquête auprès de ColiRapide pour votre commande "
+             "CMD-2026-1139. Le transporteur répond sous 5 jours ouvrés ; nous revenons vers vous dès sa "
+             "réponse. L'équipe SAV Brindille Cycles"),
+        ],
     },
 ]
 
@@ -123,6 +168,9 @@ CREATE TABLE lignes (numero TEXT REFERENCES commandes(numero), sku TEXT, designa
 CREATE TABLE tickets (
   id TEXT PRIMARY KEY, email TEXT, date TEXT, statut TEXT, categorie TEXT, numero_commande TEXT,
   resume TEXT, dernier_message_agent TEXT, ticket_json TEXT, cree_le TEXT);
+CREATE TABLE messages (
+  id INTEGER PRIMARY KEY AUTOINCREMENT, ticket_id TEXT REFERENCES tickets(id), email TEXT, date TEXT,
+  sens TEXT CHECK (sens IN ('entrant', 'sortant')), objet TEXT, corps TEXT);
 """
 
 
@@ -141,10 +189,15 @@ def creer_base(chemin: Path) -> Path:
     )
     con.executemany("INSERT INTO lignes VALUES (?,?,?,?,?,?)", LIGNES)
     for t in TICKETS:
+        dernier_sortant = [m for m in t["messages"] if m[1] == "sortant"][-1][3]
         con.execute(
             "INSERT INTO tickets VALUES (?,?,?,?,?,?,?,?,?,?)",
             (t["id"], t["email"], t["date"], t["statut"], t["categorie"], t["numero_commande"],
-             t["resume"], t["dernier_message_agent"], None, t["date"]),
+             t["resume"], dernier_sortant, None, t["date"]),
+        )
+        con.executemany(
+            "INSERT INTO messages (ticket_id, email, date, sens, objet, corps) VALUES (?,?,?,?,?,?)",
+            [(t["id"], t["email"], *m) for m in t["messages"]],
         )
     con.commit()
     con.close()

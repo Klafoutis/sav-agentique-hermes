@@ -12,9 +12,9 @@ Projet individuel WR510D (TP1, séances 08 à 13) : un agent **Hermes** traite s
 
 | Exigence | Réponse du projet |
 |---|---|
-| Tâche récurrente, entrée et sortie identifiables | Traiter chaque email SAV. **Entrée** : un email client. **Sorties** : une réponse email dans le fil, une fiche ticket JSON en base, des traces. |
+| Tâche récurrente, entrée et sortie identifiables | Traiter chaque email SAV. **Entrée** : un email client. **Sorties** : une réponse email dans le fil, une fiche ticket JSON en base, l'échange ajouté à l'historique du client, des traces. |
 | Hermes opérationnel | Local ou WSL2, passerelle email, skill, sous-agent. |
-| Deux serveurs MCP, un outil réellement appelé par serveur | `brindille_crm` (clients, commandes, garanties, tickets) et `brindille_kb` (politiques, catalogue), tous deux **maison**, transport stdio. Le skill impose au moins un appel à chacun. |
+| Deux serveurs MCP, un outil réellement appelé par serveur | `brindille_crm` (historique complet du client : fiche, commandes, dossiers SAV et échanges ; garanties ; tickets) et `brindille_kb` (politiques, catalogue), tous deux **maison**, transport stdio. Le skill impose au moins un appel à chacun. |
 | Étape LLM nécessaire, sortie vérifiée | Décomposition, jugement et rédaction sur des cas conçus pour mettre en échec un tri par mots-clés ([`docs/pourquoi-un-llm.md`](docs/pourquoi-un-llm.md)). Sortie vérifiée deux fois : sous-agent avec `output_schema`, puis validation du schéma et règles de garde dans `enregistrer_ticket`. |
 | Déclencheur non manuel | Arrivée d'un email dans la boîte SAV (IMAP), relevée par la passerelle Hermes. |
 | Secrets hors du dépôt | Uniquement dans `~/.hermes/.env` (chmod 600). Le dépôt contient `hermes/env.example` sans valeur. |
@@ -80,7 +80,7 @@ Puis :
 ## Vérifier
 
 ```bash
-.venv/bin/python -m unittest tests/test_logique.py   # logique déterministe (14 tests)
+.venv/bin/python -m unittest tests/test_logique.py   # logique déterministe (18 tests)
 .venv/bin/python tests/test_mcp_stdio.py             # les deux serveurs via le protocole MCP
 hermes mcp test brindille_crm
 hermes mcp test brindille_kb

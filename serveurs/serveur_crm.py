@@ -30,6 +30,15 @@ def _trace(outil, arguments, resultat):
 
 
 @app.tool(annotations=LECTURE)
+def historique_client(email_expediteur: str) -> dict:
+    """À appeler en premier pour chaque email. Renvoie tout l'historique du client : fiche, toutes ses
+    commandes détaillées (articles, suivi, remboursements, retards) et tous ses dossiers SAV avec
+    l'échange complet de messages, entrants et sortants, dans l'ordre chronologique."""
+    return _trace("historique_client", {"email_expediteur": email_expediteur},
+                  crm.historique_client(email_expediteur))
+
+
+@app.tool(annotations=LECTURE)
 def trouver_client(email_expediteur: str) -> dict:
     """Retrouve le client et la liste de ses commandes (numéro, date, statut, articles) à partir de
     l'adresse email de l'expéditeur. Utile quand le client ne donne pas de numéro de commande."""
@@ -55,8 +64,8 @@ def etat_garanties(numero: str, sku: str, email_expediteur: str) -> dict:
 
 @app.tool(annotations=LECTURE)
 def historique_tickets(email_expediteur: str) -> dict:
-    """Dossiers SAV précédents de l'expéditeur, avec le dernier message que le SAV lui a envoyé.
-    Indispensable pour comprendre une réponse courte dans un fil (« oui, le deuxième »)."""
+    """Dossiers SAV de l'expéditeur seulement, avec l'échange complet de chacun.
+    Inclus dans historique_client ; utile pour relire un fil après un enregistrement."""
     return _trace("historique_tickets", {"email_expediteur": email_expediteur},
                   crm.historique_tickets(email_expediteur))
 

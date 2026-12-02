@@ -58,7 +58,10 @@ def voir(tid: str) -> dict:
     print(f"Raisons d'escalade : {t['decision']['escalade']}\nBlocages : {t['decision']['blocage']}")
     print(f"Vérificateur : {t['verification']}")
     print("Faits :", *(f"  - {f['affirmation']}  [{f['source']}]" for f in t["faits_verifies"]), sep="\n")
-    print(f"\n--- Envoyé au client ---\n{t['reponse_envoyee']}\n\n--- Brouillon de l'agent ---\n{t['brouillon_reponse']}")
+    print("\n--- Échange ---")
+    for m in connexion().execute("SELECT date, sens, corps FROM messages WHERE ticket_id = ? ORDER BY id", (tid,)):
+        print(f"[{m['date']} · {m['sens']}]\n{m['corps']}\n")
+    print(f"--- Brouillon de l'agent ---\n{t['brouillon_reponse']}")
     return t
 
 

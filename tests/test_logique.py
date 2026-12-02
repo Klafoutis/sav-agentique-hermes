@@ -21,6 +21,7 @@ from seed import creer_base  # noqa: E402
 
 TICKET = {
     "email_expediteur": "hugo.ferrand@exemple.test",
+    "message_client": {"objet": "Suivi commande CMD-2026-1187", "corps": "Où en est ma commande CMD-2026-1187 ?"},
     "langue": "fr",
     "categorie_principale": "suivi_livraison",
     "sous_demandes": [{"type": "suivi_livraison", "resume": "Où en est la commande"}],
@@ -64,9 +65,34 @@ class TestOutils(unittest.TestCase):
         self.assertFalse(velo["garanties"]["GAR-3 batterie_d_origine"]["active"])
         self.assertTrue(batt["garanties"]["GAR-3 batterie"]["active"])
 
-    def test_historique(self):
-        t = crm.historique_tickets("elodie.masson@exemple.test")["tickets"]
-        self.assertEqual(t[0]["id"], "SAV-0007")
+    def test_historique_tickets_avec_echanges(self):
+        t = crm.historique_tickets("karim.haddad@exemple.test")["tickets"]
+        self.assertEqual(t[0]["id"], "SAV-0011")
+        self.assertEqual([m["sens"] for m in t[0]["messages"]], ["entrant", "sortant", "entrant", "sortant"])
+
+    def test_historique_client_complet(self):
+        h = crm.historique_client("sophie.garnier@exemple.test")
+        self.assertTrue(h["client_connu"])
+        self.assertEqual([c["numero"] for c in h["commandes"]], ["CMD-2024-0655", "CMD-2025-0034"])
+        self.assertEqual(h["commandes"][1]["articles"][0]["sku"], "BAT-36-10")
+        self.assertIn("volé", h["tickets"][0]["messages"][0]["corps"])
+
+    def test_historique_client_inconnu_sans_fuite(self):
+        h = crm.historique_client("bastien.roy@exemple.test")
+        self.assertFalse(h["client_connu"])
+        self.assertNotIn("Lefort", str(h))
+
+    def test_ticket_enregistre_l_echange(self):
+        r = crm.enregistrer_ticket(copy.deepcopy(TICKET))
+        msgs = crm.historique_client("hugo.ferrand@exemple.test")["tickets"][-1]["messages"]
+        self.assertEqual(r["ticket_id"], "SAV-0012")
+        self.assertEqual([m["sens"] for m in msgs], ["entrant", "sortant"])
+        self.assertEqual(msgs[1]["corps"], r["reponse_a_envoyer"])
+
+    def test_message_client_obligatoire(self):
+        t = copy.deepcopy(TICKET)
+        del t["message_client"]
+        self.assertFalse(crm.enregistrer_ticket(t)["valide"])
 
     def test_ticket_simple_envoye(self):
         r = crm.enregistrer_ticket(copy.deepcopy(TICKET))

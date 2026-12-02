@@ -164,14 +164,50 @@ def etat_garanties(numero: str, sku: str, email_expediteur: str) -> dict:
         }
 
 
+def _messages(con, ticket_id: str) -> list[dict]:
+    return [dict(r) for r in con.execute(
+        "SELECT date, sens, objet, corps FROM messages WHERE ticket_id = ? ORDER BY date, id", (ticket_id,))]
+
+
+def _tickets(con, email: str) -> list[dict]:
+    lignes = con.execute(
+        "SELECT id, date, statut, categorie, numero_commande, resume FROM tickets "
+        "WHERE lower(email) = ? ORDER BY date, id", (_normaliser_email(email),)).fetchall()
+    return [{**dict(r), "messages": _messages(con, r["id"])} for r in lignes]
+
+
 def historique_tickets(email_expediteur: str) -> dict:
-    """Dossiers SAV précédents de l'expéditeur, avec le dernier message envoyé par le SAV."""
+    """Dossiers SAV de l'expéditeur, chacun avec l'échange complet (messages entrants et sortants)."""
     with connexion() as con:
-        lignes = con.execute(
-            "SELECT id, date, statut, categorie, numero_commande, resume, dernier_message_agent FROM tickets "
-            "WHERE lower(email) = ? ORDER BY cree_le DESC, id DESC LIMIT 10",
-            (_normaliser_email(email_expediteur),)).fetchall()
-        return {"tickets": [dict(r) for r in lignes]}
+        return {"tickets": _tickets(con, email_expediteur)}
+
+
+def historique_client(email_expediteur: str) -> dict:
+    """Tout l'historique du client en un appel : fiche, commandes détaillées, dossiers SAV et échanges."""
+    with connexion() as con:
+        client = con.execute("SELECT * FROM clients WHERE lower(email) = ?",
+                             (_normaliser_email(email_expediteur),)).fetchone()
+        tickets = _tickets(con, email_expediteur)
+        if not client:
+            return {"client_connu": False,
+                    "message": "Aucun client Brindille avec cette adresse email. Ne pas chercher d'autre client.",
+                    "tickets": tickets, "date_reference_sav": commun.date_reference().isoformat()}
+        commandes = [obtenir_commande(c["numero"], email_expediteur)
+                     for c in _commandes_du_client(con, email_expediteur)]
+        for c in commandes:
+            c.pop("autorise", None)
+            c.pop("date_reference_sav", None)
+        return {
+            "client_connu": True,
+            "client": {"nom": client["nom"], "email": client["email"], "adresse": client["adresse"],
+                       "client_depuis": client["client_depuis"]},
+            "resume": {"nombre_commandes": len(commandes), "nombre_dossiers_sav": len(tickets),
+                       "dossiers_ouverts": [t["id"] for t in tickets if t["statut"] not in
+                                            ("clos", "valide", "valide_envoye")]},
+            "commandes": commandes,
+            "tickets": tickets,
+            "date_reference_sav": commun.date_reference().isoformat(),
+        }
 
 
 # ---------------------------------------------------------------- validation du ticket
@@ -194,6 +230,9 @@ def _verifier_schema(t: dict) -> list[str]:
 
     exiger("email_expediteur", str)
     exiger("langue", str)
+    if exiger("message_client", dict):
+        if not isinstance(t["message_client"].get("corps"), str) or not t["message_client"]["corps"].strip():
+            erreurs.append("message_client.corps doit contenir le texte de l'email reçu")
     dans("categorie_principale", CATEGORIES)
     dans("urgence", URGENCES)
     dans("sentiment", SENTIMENTS)
@@ -321,6 +360,12 @@ def enregistrer_ticket(ticket: dict) -> dict:
              ticket["categorie_principale"], ticket["numero_commande"],
              "; ".join(s["resume"] for s in ticket["sous_demandes"]), reponse,
              json.dumps(ticket_stocke, ensure_ascii=False), maintenant))
+        email = ticket["email_expediteur"].lower()
+        objet = ticket["message_client"].get("objet") or ""
+        con.executemany(
+            "INSERT INTO messages (ticket_id, email, date, sens, objet, corps) VALUES (?,?,?,?,?,?)",
+            [(tid, email, commun.date_reference().isoformat(), "entrant", objet, ticket["message_client"]["corps"]),
+             (tid, email, commun.date_reference().isoformat(), "sortant", f"[{tid}] {objet}".strip(), reponse)])
         con.commit()
     return {
         "valide": True, "ticket_id": tid, **decision,

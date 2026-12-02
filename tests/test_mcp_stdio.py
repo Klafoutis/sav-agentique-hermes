@@ -17,7 +17,7 @@ from mcp.client.stdio import stdio_client
 
 RACINE = Path(__file__).resolve().parents[1]
 APPELS = {
-    "serveur_crm.py": ("obtenir_commande", {"numero": "CMD-2026-1187", "email_expediteur": "hugo.ferrand@exemple.test"}),
+    "serveur_crm.py": ("historique_client", {"email_expediteur": "karim.haddad@exemple.test"}),
     "serveur_kb.py": ("chercher_politique", {"requete": "batterie gonflée odeur", "max_resultats": 2}),
 }
 
