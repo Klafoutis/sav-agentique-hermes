@@ -1,0 +1,17 @@
+# Secrets : ils vivent dans ~/.hermes/.env, jamais ici
+.env
+*.env
+!hermes/env.example
+
+# Configuration générée avec les chemins locaux
+hermes/config.local.yaml
+
+# Données générées et environnement
+data/*.db
+.venv/
+__pycache__/
+*.pyc
+
+# Traces brutes des exécutions (les traces retenues pour le rendu sont copiées dans traces/rendu/)
+traces/*.jsonl
+traces/eval/

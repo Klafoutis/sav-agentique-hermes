@@ -1,0 +1,82 @@
+{
+  "_avertissement": "Catalogue fictif créé pour le projet. Brindille Cycles n'existe pas.",
+  "produits": [
+    {
+      "sku": "BR-URB-22",
+      "nom": "Brindille Urbain (modèle 2022)",
+      "categorie": "velo",
+      "prix_eur": 1490,
+      "commercialise": false,
+      "caracteristiques": {
+        "tension_v": 36,
+        "batterie_d_origine": "BAT-36-10",
+        "connecteur_batterie": "B-Clip 3",
+        "moteur": "moyeu arrière 250 W",
+        "assistance_max_kmh": 25
+      },
+      "note": "Remplacé par le Brindille Urbain 2 en 2024."
+    },
+    {
+      "sku": "BR-URB-24",
+      "nom": "Brindille Urbain 2",
+      "categorie": "velo",
+      "prix_eur": 1690,
+      "commercialise": true,
+      "stock": 7,
+      "caracteristiques": {
+        "tension_v": 36,
+        "batterie_d_origine": "BAT-36-12",
+        "connecteur_batterie": "B-Clip 3",
+        "moteur": "moyeu arrière 250 W",
+        "assistance_max_kmh": 25
+      },
+      "note": "Accepte aussi l'ancienne batterie BAT-36-10, avec une autonomie réduite d'environ 20 %."
+    },
+    {
+      "sku": "BR-PLI-25",
+      "nom": "Brindille Pliant",
+      "categorie": "velo",
+      "prix_eur": 1290,
+      "commercialise": true,
+      "stock": 4,
+      "caracteristiques": {
+        "tension_v": 36,
+        "batterie_d_origine": "BAT-36-07",
+        "connecteur_batterie": "B-Clip 3 Mini",
+        "moteur": "moyeu avant 250 W",
+        "assistance_max_kmh": 25
+      },
+      "note": "Le connecteur B-Clip 3 Mini n'accepte que la batterie BAT-36-07."
+    },
+    {
+      "sku": "BR-CARGO-25",
+      "nom": "Brindille Cargo",
+      "categorie": "velo",
+      "prix_eur": 3490,
+      "commercialise": true,
+      "stock": 2,
+      "caracteristiques": {
+        "tension_v": 48,
+        "batterie_d_origine": "BAT-48-15",
+        "connecteur_batterie": "B-Clip 5",
+        "moteur": "pédalier 250 W",
+        "assistance_max_kmh": 25,
+        "deuxieme_batterie": "emplacement prévu sous la caisse, BAT-48-15 uniquement"
+      }
+    },
+    {"sku": "BAT-36-10", "nom": "Batterie 36 V 10 Ah", "categorie": "batterie", "prix_eur": 449, "commercialise": false, "caracteristiques": {"tension_v": 36, "connecteur": "B-Clip 3"}},
+    {"sku": "BAT-36-12", "nom": "Batterie 36 V 12,5 Ah", "categorie": "batterie", "prix_eur": 529, "commercialise": true, "stock": 12, "caracteristiques": {"tension_v": 36, "connecteur": "B-Clip 3"}},
+    {"sku": "BAT-36-07", "nom": "Batterie compacte 36 V 7 Ah", "categorie": "batterie", "prix_eur": 389, "commercialise": true, "stock": 5, "caracteristiques": {"tension_v": 36, "connecteur": "B-Clip 3 Mini"}},
+    {"sku": "BAT-48-15", "nom": "Batterie 48 V 15 Ah", "categorie": "batterie", "prix_eur": 749, "commercialise": true, "stock": 3, "caracteristiques": {"tension_v": 48, "connecteur": "B-Clip 5"}},
+    {"sku": "CHG-36", "nom": "Chargeur 36 V", "categorie": "chargeur", "prix_eur": 79, "commercialise": true, "stock": 20, "caracteristiques": {"tension_v": 36}},
+    {"sku": "CHG-48", "nom": "Chargeur 48 V", "categorie": "chargeur", "prix_eur": 99, "commercialise": true, "stock": 6, "caracteristiques": {"tension_v": 48}},
+    {"sku": "CASQ-M-SAUGE", "nom": "Casque urbain, taille M, vert sauge", "categorie": "accessoire", "prix_eur": 69, "commercialise": true, "stock": 9},
+    {"sku": "CASQ-L-SAUGE", "nom": "Casque urbain, taille L, vert sauge", "categorie": "accessoire", "prix_eur": 69, "commercialise": true, "stock": 3},
+    {"sku": "CASQ-M-NOIR", "nom": "Casque urbain, taille M, noir mat", "categorie": "accessoire", "prix_eur": 69, "commercialise": true, "stock": 6},
+    {"sku": "CASQ-L-NOIR", "nom": "Casque urbain, taille L, noir mat", "categorie": "accessoire", "prix_eur": 69, "commercialise": true, "stock": 0, "reassort_prevu": "2026-12-18"},
+    {"sku": "GB-URB", "nom": "Paire de garde-boue Urbain", "categorie": "accessoire", "prix_eur": 29, "commercialise": true, "stock": 0, "reassort_prevu": "2026-12-09"},
+    {"sku": "ANT-U", "nom": "Antivol en U 18 mm", "categorie": "accessoire", "prix_eur": 54, "commercialise": true, "stock": 15},
+    {"sku": "SAC-CARGO", "nom": "Sacoche de caisse cargo 40 L", "categorie": "accessoire", "prix_eur": 89, "commercialise": true, "stock": 8},
+    {"sku": "SIEGE-ENF", "nom": "Siège enfant arrière", "categorie": "accessoire", "prix_eur": 119, "commercialise": true, "stock": 5}
+  ]
+}

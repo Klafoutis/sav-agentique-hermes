@@ -1,0 +1,59 @@
+# Extrait à fusionner dans ~/.hermes/config.yaml (aucun secret ici).
+# Remplacer /CHEMIN/ABSOLU/projet-agent par le chemin réel, ou lancer outils/installer.sh
+# qui génère hermes/config.local.yaml avec le bon chemin.
+
+model:
+  provider: openrouter
+  default: z-ai/glm-5.2:free          # modèle capable d'appeler des outils ; prévoir un repli payant
+
+mcp_servers:
+  brindille_crm:                      # serveur maison 1 : clients, commandes, tickets
+    command: "/CHEMIN/ABSOLU/projet-agent/.venv/bin/python"
+    args: ["/CHEMIN/ABSOLU/projet-agent/serveurs/serveur_crm.py"]
+    cwd: "/CHEMIN/ABSOLU/projet-agent"
+    env:
+      SAV_DATE_REFERENCE: "2026-12-02"   # date figée pour une démo reproductible ; retirer en usage réel
+    timeout: 60
+    connect_timeout: 30
+    tools:
+      prompts: false
+      resources: false
+
+  brindille_kb:                       # serveur maison 2 : politiques SAV et catalogue
+    command: "/CHEMIN/ABSOLU/projet-agent/.venv/bin/python"
+    args: ["/CHEMIN/ABSOLU/projet-agent/serveurs/serveur_kb.py"]
+    cwd: "/CHEMIN/ABSOLU/projet-agent"
+    timeout: 60
+    connect_timeout: 30
+    tools:
+      prompts: false
+      resources: false
+
+platforms:
+  email:
+    enabled: true
+    skip_attachments: true            # le SAV ne lit pas les pièces jointes (limite assumée)
+    unauthorized_dm_behavior: decline # expéditeur hors liste : un refus, puis silence 24 h
+    # Avec smtp4dev, EMAIL_TRUST_FROM_HEADER=true dans .env désactive la vérification d'expéditeur.
+    # Avec une vraie boîte Gmail : require_authenticated_sender: true et authserv_id: mx.google.com
+
+terminal:
+  cwd: "/CHEMIN/ABSOLU/projet-agent"  # répertoire des sessions gateway et cron
+
+delegation:
+  max_iterations: 15                  # le vérificateur n'a pas besoin de plus
+  child_timeout_seconds: 180
+
+agent:
+  # Un email non fiable ne doit pas pouvoir piloter un terminal ou le web.
+  # Vérifier les noms exacts avec `hermes tools list` avant de compléter cette liste.
+  disabled_toolsets:
+    - memory
+    - web
+    # - terminal
+    # - file
+    # - browser
+    # - code_execution
+
+skills:
+  write_approval: true                # l'agent ne modifie pas ses skills sans validation
